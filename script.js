@@ -10,3 +10,9 @@ function getComputerChoice(){
         return "scissor"
     }
 }
+
+function getHumanChoice(){
+    let choice=prompt("Enter Your Choice (Rock/Paper/Scissor): ")
+    choice=choice.toLowerCase()
+    return choice
+}
