@@ -17,6 +17,9 @@ function getHumanChoice() {
     return choice
 }
 
+
+
+function playGame(){
 let humanScore = 0, computerScore = 0
 
 function playRound(humanChoice, computerChoice) {
@@ -26,7 +29,7 @@ function playRound(humanChoice, computerChoice) {
         message = `You WIN! ${humanChoice} beats ${computerChoice}`
         humanScore++
     }
-    else if ((humanChoice === "rock" && computerChoice === "paper") || (humanChoice === "paper" && computerChoice === "rock")
+    else if ((humanChoice === "rock" && computerChoice === "paper") || (humanChoice === "paper" && computerChoice === "scissor")
      ||(humanChoice==="scissor" && computerChoice==="rock")) {
         message = `You LOSE! ${computerChoice} beats ${humanChoice}`
         computerScore++
@@ -36,3 +39,12 @@ function playRound(humanChoice, computerChoice) {
     }
     console.log(message)
 }
+    for(let round=0;round<5;round++){
+        const humanChoice=getHumanChoice()
+        const computerChoice=getComputerChoice()
+        playRound(humanChoice,computerChoice)
+    }
+    console.log(`Final Score! You: ${humanScore}  Computer: ${computerScore}`)
+}
+
+playGame()
