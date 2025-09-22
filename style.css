@@ -1,0 +1,74 @@
+*{
+    margin:0;
+    padding:0;
+}
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+body {
+    font-family:"Roboto",sans-serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    font-size:larger;
+    background:peru
+}
+
+body > :first-child{
+    font-size:40px;
+    font-weight:800
+}
+
+.btn {
+    font-weight:800;
+    border:2px solid black;
+    border-radius:50%;
+    width:10em;
+    Height:10em;
+    cursor:pointer;
+    margin:1em;
+    padding: 0.5em;;
+    font-size:larger;
+
+}
+
+.btn:hover {
+ filter:brightness(80%)
+}
+
+.rock {
+    background:palegoldenrod;
+    background-image:url("https://img.freepik.com/free-psd/grey-boulder-rock-isolated-transparent-background_632498-25568.jpg?semt=ais_incoming&w=740&q=80");
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+
+}
+.paper {
+    background:paleturquoise;
+    background-image:url("https://img.freepik.com/premium-photo/white-paper-ripped-message-torn-white-paper-ripped-message-torn-transparent_1028938-327852.jpg?semt=ais_incoming&w=740&q=80");
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+}
+.scissors {
+    background:rgb(122, 120, 120);
+    background-image:url("https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3B4MTEwNTI3NC1qaXRlLTAxLWpvYjc4Ny5wbmc.png");
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+}
+.restart {
+    background:rgb(31, 140, 230);
+    border-radius:0.5em;
+    height:2em;
+}
+
+.content {
+    height:20vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-Content:center;
+    font-size:30px;
+}
