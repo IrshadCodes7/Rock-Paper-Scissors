@@ -7,44 +7,65 @@ function getComputerChoice() {
         return "paper"
     }
     else {
-        return "scissor"
+        return "scissors"
     }
 }
 
-function getHumanChoice() {
-    let choice = prompt("Enter Your Choice (Rock/Paper/Scissor): ")
-    choice = choice.toLowerCase()
-    return choice
+function playGame() {
+    let humanScore = 0, computerScore = 0
+    let round = 0
+
+    const result=document.querySelector(".result")
+    const score=document.querySelector(".score")
+
+    function playRound(humanChoice, computerChoice) {
+        let message = ""
+        if ((humanChoice === "rock" && computerChoice === "scissors") || (humanChoice === "paper" && computerChoice === "rock"
+            || (humanChoice === "scissors" && computerChoice === "paper"))) {
+            message = `You WIN! ${humanChoice} beats ${computerChoice}`
+            humanScore++
+        }
+        else if ((humanChoice === "rock" && computerChoice === "paper") || (humanChoice === "paper" && computerChoice === "scissors")
+            || (humanChoice === "scissors" && computerChoice === "rock")) {
+            message = `You LOSE! ${computerChoice} beats ${humanChoice}`
+            computerScore++
+        }
+        else {
+            message = `Draw! You both picked ${computerChoice}`
+        }
+        console.log(message)
+        result.textContent=message
+        score.textContent=`Score! You: ${humanScore}  Computer: ${computerScore}`
+        
+        if (round === 4) {
+
+        }
+    }
+    function eventHandler(event) {
+        const humanChoice = event.target.classList[1]
+        if (humanChoice != "restart") {
+            if (round < 5) {
+                console.log(humanChoice)
+                const computerChoice = getComputerChoice()
+                playRound(humanChoice, computerChoice)
+                round++
+            }
+        }
+        else {
+            round = 0
+            humanScore=0
+            computerScore=0
+            result.textContent=""
+            score.textContent=`Score! You: 0  Computer: 0`
+        }
+    }
+
+    function getHumanChoice() {
+
+        document.body.addEventListener("click", eventHandler)
+
+    }
+    getHumanChoice()
+
 }
-
-
-
-function playGame(){
-let humanScore = 0, computerScore = 0
-
-function playRound(humanChoice, computerChoice) {
-    let message = ""
-    if ((humanChoice === "rock" && computerChoice === "scissor") || (humanChoice === "paper" && computerChoice === "rock" 
-        ||(humanChoice==="scissor" && computerChoice==="paper"))) {
-        message = `You WIN! ${humanChoice} beats ${computerChoice}`
-        humanScore++
-    }
-    else if ((humanChoice === "rock" && computerChoice === "paper") || (humanChoice === "paper" && computerChoice === "scissor")
-     ||(humanChoice==="scissor" && computerChoice==="rock")) {
-        message = `You LOSE! ${computerChoice} beats ${humanChoice}`
-        computerScore++
-    }
-    else{
-        message=`Draw! You both picked ${computerChoice}`
-    }
-    console.log(message)
-}
-    for(let round=0;round<5;round++){
-        const humanChoice=getHumanChoice()
-        const computerChoice=getComputerChoice()
-        playRound(humanChoice,computerChoice)
-    }
-    console.log(`Final Score! You: ${humanScore}  Computer: ${computerScore}`)
-}
-
 playGame()
